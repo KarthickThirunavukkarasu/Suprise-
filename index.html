@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    overflow: hidden;
+    color: white;
+}
+
+/* Sections */
+.section {
+    position: absolute;
+    width: 100%;
+    top: 30vh;
+    transition: opacity 1s ease;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Buttons */
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    margin: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: #28a745;
+    color: white;
+}
+
+#noBtn {
+    background: #dc3545;
+    color: white;
+    position: absolute;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* Reveal section */
+#reveal {
+    top: 15vh;
+}
+
+img {
+    width: 85%;
+    max-width: 350px;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+p {
+    font-size: 18px;
+    margin-top: 20px;
+    padding: 0 20px;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -10px;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body onclick="playMusic()">
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Proposal Section -->
+<div id="proposal" class="section">
+    <h1>Will you be my Valentine? ❤️</h1>
+    <button id="yesBtn" onclick="showReveal()">Yes 💖</button>
+    <button id="noBtn" onmouseover="moveButton()" ontouchstart="moveButton()">No 💔</button>
+</div>
+
+<!-- Reveal Section -->
+<div id="reveal" class="section hidden">
+    <h1>You just made me the happiest person alive ❤️</h1>
+    <img src="ourphoto.jpg" alt="Our Photo">
+    <p>
+        From this Valentine’s Day to forever,  
+        I promise to love you, support you,  
+        and choose you every single day 💕
+    </p>
+</div>
+
+<script>
+function showReveal() {
+    document.getElementById("proposal").classList.add("hidden");
+    document.getElementById("reveal").classList.remove("hidden");
+}
+
+function moveButton() {
+    var btn = document.getElementById("noBtn");
+    var x = Math.random() * (window.innerWidth - 100);
+    var y = Math.random() * (window.innerHeight - 50);
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+function playMusic() {
+    document.getElementById("bgMusic").play();
+}
+
+// Floating hearts generator
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
